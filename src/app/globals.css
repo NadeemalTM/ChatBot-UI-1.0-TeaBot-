@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow: hidden; /* Prevent page scrolling */
+  font-family: 'Inter', 'Poppins', sans-serif;
+  height: 100vh;
+}
+
+body {
+  color: theme('colors.tea.text.primary');
+  background-color: theme('colors.tea.dark');
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: theme('colors.tea.darker');
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.tea.green.DEFAULT');
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.tea.green.dark');
+}
+
+/* Smooth transitions for interactive elements */
+button, input, textarea {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid theme('colors.tea.green.DEFAULT');
+  outline-offset: 2px;
+}
+
+/* Typing animation (simplified) */
+.typing-animation {
+  overflow: hidden;
+  border-right: 2px solid theme('colors.tea.green.DEFAULT');
+  white-space: nowrap;
+  animation: typing 1.5s steps(40, end) forwards, blink 1s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
